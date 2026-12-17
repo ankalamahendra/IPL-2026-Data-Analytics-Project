@@ -37,6 +37,25 @@ Acting as a Data Analyst for an IPL franchise, transform raw nested ball-by-ball
 
 ---
 
+## Power BI Dashboard Preview (5 Interactive Pages)
+
+### 1. IPL 2026 Overview
+![IPL Overview](04_PowerBI/screenshots/IPL%20Overview.png)
+
+### 2. Batting Analysis
+![Batting Analysis](04_PowerBI/screenshots/Batting%20Analysis.png)
+
+### 3. Bowling Analysis
+![Bowling Analysis](04_PowerBI/screenshots/Bowling%20Analysis.png)
+
+### 4. Team & Venue Analysis
+![Team & Venue Analysis](04_PowerBI/screenshots/Team%20%26%20Venue%20Analysis.png)
+
+### 5. Player Comparison & Best IPL 2026 Playing XI
+![Player Comparison & Best Playing XI](04_PowerBI/screenshots/Player%20Comparison%20%26%20Best%20Playing%20%20Xl.png)
+
+---
+
 ## Tech Stack & Architecture
 - **Python 3.12 (`pandas`, `numpy`, `requests`):** Automated Cricsheet acquisition, JSON flattening, venue/player-ID standardization, cricket-accurate feature engineering.
 - **Jupyter Notebook (`matplotlib`, `seaborn`):** Reproducible preprocessing (`IPL_Data_Preprocessing.ipynb`) & visual EDA (`IPL_Exploratory_Data_Analysis.ipynb`).
