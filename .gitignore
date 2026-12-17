@@ -1,0 +1,33 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Raw bulk downloads (re-downloadable via 02_Python_Analysis/scripts/download_data.py)
+01_Data/Raw/IPL_JSON/*.json
+01_Data/Raw/*.zip
+01_Data/Interim/*.csv
+01_Data/Interim/*.parquet
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Power BI temporary/lock files
+*.tmp
+~$*.pbix

@@ -1,0 +1,95 @@
+// ============================================================================
+// DISPLAY FOLDER: 02 Batting
+// Paste each measure individually into Power BI Desktop -> _Measures -> New measure
+// ============================================================================
+
+Batter Runs =
+CALCULATE(
+    SUM(FactDeliveries[Batter Runs]),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Balls Faced =
+CALCULATE(
+    COUNTROWS(FactDeliveries),
+    FactDeliveries[Is Wide] = FALSE(),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Batter Dismissals =
+CALCULATE(
+    COUNTROWS(FactDeliveries),
+    USERELATIONSHIP(FactDeliveries[Player Dismissed ID], DimPlayer[Player ID]),
+    FactDeliveries[Is Wicket] = TRUE(),
+    FactDeliveries[Wicket Kind] <> "retired hurt",
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Batting Average =
+DIVIDE([Batter Runs], [Batter Dismissals])
+
+// ----------------------------------------------------------------------------
+
+Batting Strike Rate =
+DIVIDE([Batter Runs], [Balls Faced]) * 100
+
+// ----------------------------------------------------------------------------
+
+Total Fours =
+CALCULATE(
+    COUNTROWS(FactDeliveries),
+    FactDeliveries[Is Four] = TRUE(),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Total Sixes =
+CALCULATE(
+    COUNTROWS(FactDeliveries),
+    FactDeliveries[Is Six] = TRUE(),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Boundary % =
+DIVIDE(
+    ([Total Fours] * 4) + ([Total Sixes] * 6),
+    [Batter Runs],
+    0
+)
+
+// ----------------------------------------------------------------------------
+
+Half-Centuries =
+VAR InningsScores =
+    SUMMARIZE(
+        FILTER(FactDeliveries, FactDeliveries[Is Super Over] = FALSE()),
+        FactDeliveries[Match ID],
+        FactDeliveries[Innings Number],
+        FactDeliveries[Batter ID],
+        "InnRuns", SUM(FactDeliveries[Batter Runs])
+    )
+RETURN
+    COUNTROWS(FILTER(InningsScores, [InnRuns] >= 50 && [InnRuns] < 100))
+
+// ----------------------------------------------------------------------------
+
+Centuries =
+VAR InningsScores =
+    SUMMARIZE(
+        FILTER(FactDeliveries, FactDeliveries[Is Super Over] = FALSE()),
+        FactDeliveries[Match ID],
+        FactDeliveries[Innings Number],
+        FactDeliveries[Batter ID],
+        "InnRuns", SUM(FactDeliveries[Batter Runs])
+    )
+RETURN
+    COUNTROWS(FILTER(InningsScores, [InnRuns] >= 100))

@@ -1,0 +1,75 @@
+// ============================================================================
+// DISPLAY FOLDER: 03 Bowling
+// Paste each measure individually into Power BI Desktop -> _Measures -> New measure
+// ============================================================================
+
+Bowler Wickets =
+CALCULATE(
+    COUNTROWS(FactDeliveries),
+    USERELATIONSHIP(FactDeliveries[Bowler ID], DimPlayer[Player ID]),
+    FactDeliveries[Is Bowler Wicket] = TRUE(),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Legal Balls Bowled =
+CALCULATE(
+    COUNTROWS(FactDeliveries),
+    USERELATIONSHIP(FactDeliveries[Bowler ID], DimPlayer[Player ID]),
+    FactDeliveries[Is Legal Delivery] = TRUE(),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Bowling Overs (Decimal) =
+DIVIDE([Legal Balls Bowled], 6)
+
+// ----------------------------------------------------------------------------
+
+Bowling Overs (Display) =
+VAR Balls = [Legal Balls Bowled]
+VAR CompletedOvers = QUOTIENT(Balls, 6)
+VAR RemainingBalls = MOD(Balls, 6)
+RETURN
+    IF(Balls > 0, CompletedOvers & "." & RemainingBalls, "0.0")
+
+// ----------------------------------------------------------------------------
+
+Runs Conceded =
+CALCULATE(
+    SUM(FactDeliveries[Bowler Runs Conceded]),
+    USERELATIONSHIP(FactDeliveries[Bowler ID], DimPlayer[Player ID]),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Economy Rate =
+DIVIDE([Runs Conceded], [Bowling Overs (Decimal)])
+
+// ----------------------------------------------------------------------------
+
+Bowling Average =
+DIVIDE([Runs Conceded], [Bowler Wickets])
+
+// ----------------------------------------------------------------------------
+
+Bowling Strike Rate =
+DIVIDE([Legal Balls Bowled], [Bowler Wickets])
+
+// ----------------------------------------------------------------------------
+
+Dot Balls Bowled =
+CALCULATE(
+    COUNTROWS(FactDeliveries),
+    USERELATIONSHIP(FactDeliveries[Bowler ID], DimPlayer[Player ID]),
+    FactDeliveries[Is Dot Ball] = TRUE(),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Dot Ball % =
+DIVIDE([Dot Balls Bowled], [Legal Balls Bowled], 0)

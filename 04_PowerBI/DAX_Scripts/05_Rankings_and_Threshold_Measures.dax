@@ -1,0 +1,81 @@
+// ============================================================================
+// DISPLAY FOLDER: 05 Rankings & Thresholds
+// Requires What-If Parameters: [Min Balls Faced Value], [Min Legal Balls Value]
+// ============================================================================
+
+Qualified Batting Average =
+IF([Balls Faced] >= [Min Balls Faced Value], [Batting Average], BLANK())
+
+// ----------------------------------------------------------------------------
+
+Qualified Batting Strike Rate =
+IF([Balls Faced] >= [Min Balls Faced Value], [Batting Strike Rate], BLANK())
+
+// ----------------------------------------------------------------------------
+
+Qualified Economy Rate =
+IF([Legal Balls Bowled] >= [Min Legal Balls Value], [Economy Rate], BLANK())
+
+// ----------------------------------------------------------------------------
+
+Qualified Bowling Strike Rate =
+IF(
+    [Legal Balls Bowled] >= [Min Legal Balls Value] && [Bowler Wickets] >= 5,
+    [Bowling Strike Rate],
+    BLANK()
+)
+
+// ----------------------------------------------------------------------------
+
+Batter Runs Rank =
+IF(
+    [Batter Runs] > 0,
+    RANKX(ALLSELECTED(DimPlayer[Player Name]), [Batter Runs], , DESC, Dense)
+)
+
+// ----------------------------------------------------------------------------
+
+Bowler Wickets Rank =
+IF(
+    [Bowler Wickets] > 0,
+    RANKX(ALLSELECTED(DimPlayer[Player Name]), [Bowler Wickets], , DESC, Dense)
+)
+
+// ----------------------------------------------------------------------------
+
+Qualified Economy Rank =
+IF(
+    NOT ISBLANK([Qualified Economy Rate]),
+    RANKX(
+        FILTER(ALLSELECTED(DimPlayer[Player Name]), NOT ISBLANK([Qualified Economy Rate])),
+        [Qualified Economy Rate],
+        ,
+        ASC,
+        Dense
+    )
+)
+
+// ----------------------------------------------------------------------------
+
+Team Win % Rank =
+RANKX(ALLSELECTED(DimTeam[Team Name]), [Team Win %], , DESC, Dense)
+
+// ----------------------------------------------------------------------------
+
+Player Workload Balls =
+[Balls Faced] + [Legal Balls Bowled]
+
+// ----------------------------------------------------------------------------
+
+POTM Awards =
+SUM(DimPlayer[POTM Awards])
+
+// ----------------------------------------------------------------------------
+
+Batter Runs (Scatter) =
+[Batter Runs] + 0
+
+// ----------------------------------------------------------------------------
+
+Bowler Wickets (Scatter) =
+[Bowler Wickets] + 0

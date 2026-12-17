@@ -1,0 +1,40 @@
+{
+  "matches": {
+    "initial_rows": 74,
+    "final_rows": 74,
+    "duplicates_removed": 0,
+    "team_name_standardizations": 0,
+    "venue_rows_standardized": 40,
+    "potm_name_standardizations": 0,
+    "remaining_nulls": {
+      "match_number": 4,
+      "winner": 1,
+      "win_by_runs": 47,
+      "win_by_wickets": 29,
+      "player_of_match": 1,
+      "batting_second_team": 1,
+      "second_innings_runs": 1,
+      "second_innings_wickets": 1
+    }
+  },
+  "deliveries": {
+    "initial_rows": 17527,
+    "final_rows": 17527,
+    "duplicates_removed": 0,
+    "team_name_standardizations": 0,
+    "player_name_standardizations": 155,
+    "remaining_nulls": {
+      "player_dismissed": 16645,
+      "player_dismissed_id": 16645,
+      "wicket_kind": 16645,
+      "fielder": 16819
+    }
+  },
+  "players_registry": {
+    "initial_player_match_rows": 1772,
+    "unique_players": 202,
+    "unique_player_ids": 202,
+    "unique_player_names": 202,
+    "player_name_standardizations": 13
+  }
+}

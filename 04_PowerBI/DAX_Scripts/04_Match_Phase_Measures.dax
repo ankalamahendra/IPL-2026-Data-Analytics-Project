@@ -1,0 +1,75 @@
+// ============================================================================
+// DISPLAY FOLDER: 04 Match Phases
+// Paste each measure individually into Power BI Desktop -> _Measures -> New measure
+// ============================================================================
+
+Powerplay Run Rate =
+VAR PPRuns =
+    CALCULATE(
+        SUM(FactDeliveries[Total Runs]),
+        FactDeliveries[Match Phase] = "Powerplay (1-6)",
+        FactDeliveries[Is Super Over] = FALSE()
+    )
+VAR PPLegalBalls =
+    CALCULATE(
+        COUNTROWS(FactDeliveries),
+        FactDeliveries[Match Phase] = "Powerplay (1-6)",
+        FactDeliveries[Is Legal Delivery] = TRUE(),
+        FactDeliveries[Is Super Over] = FALSE()
+    )
+RETURN
+    DIVIDE(PPRuns, DIVIDE(PPLegalBalls, 6))
+
+// ----------------------------------------------------------------------------
+
+Middle Overs Run Rate =
+VAR MidRuns =
+    CALCULATE(
+        SUM(FactDeliveries[Total Runs]),
+        FactDeliveries[Match Phase] = "Middle (7-15)",
+        FactDeliveries[Is Super Over] = FALSE()
+    )
+VAR MidLegalBalls =
+    CALCULATE(
+        COUNTROWS(FactDeliveries),
+        FactDeliveries[Match Phase] = "Middle (7-15)",
+        FactDeliveries[Is Legal Delivery] = TRUE(),
+        FactDeliveries[Is Super Over] = FALSE()
+    )
+RETURN
+    DIVIDE(MidRuns, DIVIDE(MidLegalBalls, 6))
+
+// ----------------------------------------------------------------------------
+
+Death Overs Run Rate =
+VAR DeathRuns =
+    CALCULATE(
+        SUM(FactDeliveries[Total Runs]),
+        FactDeliveries[Match Phase] = "Death (16-20)",
+        FactDeliveries[Is Super Over] = FALSE()
+    )
+VAR DeathLegalBalls =
+    CALCULATE(
+        COUNTROWS(FactDeliveries),
+        FactDeliveries[Match Phase] = "Death (16-20)",
+        FactDeliveries[Is Legal Delivery] = TRUE(),
+        FactDeliveries[Is Super Over] = FALSE()
+    )
+RETURN
+    DIVIDE(DeathRuns, DIVIDE(DeathLegalBalls, 6))
+
+// ----------------------------------------------------------------------------
+
+Powerplay Economy =
+CALCULATE(
+    [Economy Rate],
+    FactDeliveries[Match Phase] = "Powerplay (1-6)"
+)
+
+// ----------------------------------------------------------------------------
+
+Death Overs Economy =
+CALCULATE(
+    [Economy Rate],
+    FactDeliveries[Match Phase] = "Death (16-20)"
+)

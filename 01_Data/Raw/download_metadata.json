@@ -1,0 +1,19 @@
+{
+  "source_name": "Cricsheet",
+  "source_url": "https://cricsheet.org/downloads/ipl_json.zip",
+  "downloads_page": "https://cricsheet.org/downloads/",
+  "format_docs": "https://cricsheet.org/format/json/",
+  "license": "Open Data Commons Attribution License (ODC-By) - https://cricsheet.org/licensing/",
+  "retrieved_at_utc": "2026-12-16T07:48:40.671423+00:00",
+  "retrieved_at_local": "2026-12-16T13:18:40.671423+05:30",
+  "season_filter": "2026",
+  "zip_file": "01_Data\\Raw\\ipl_json.zip",
+  "zip_size_bytes": 5214168,
+  "zip_sha256": "46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495",
+  "total_json_in_archive": 1243,
+  "extracted_json_count": 74,
+  "non_json_files": [
+    "LICENSE.txt",
+    "README.txt"
+  ]
+}

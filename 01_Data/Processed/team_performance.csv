@@ -1,0 +1,11 @@
+team,matches_played,decisive_matches,matches_won,matches_lost,no_results,super_over_wins,super_over_losses,win_pct,toss_wins,toss_win_pct,toss_bat_count,toss_field_count,toss_winner_match_wins,toss_win_match_win_pct,batting_first_matches,defending_wins,defending_win_pct,chasing_matches,chasing_wins,chasing_win_pct,total_runs_scored,total_wickets_lost,avg_first_innings_score,total_runs_conceded,total_wickets_taken
+Royal Challengers Bengaluru,16,16,11,5,0,0,0,68.75,8,50.0,0,8,7,87.5,7,4,57.14,9,7,77.78,3057,84,213.86,2933,104
+Gujarat Titans,17,17,10,7,0,0,0,58.82,7,41.18,0,7,4,57.14,7,4,57.14,10,6,60.0,3094,91,194.0,3063,118
+Sunrisers Hyderabad,15,15,9,6,0,0,0,60.0,5,33.33,2,3,2,40.0,10,6,60.0,5,3,60.0,3050,101,210.9,2918,90
+Rajasthan Royals,16,16,9,7,0,0,0,56.25,10,62.5,4,6,5,50.0,10,5,50.0,6,4,66.67,3076,99,198.2,3064,98
+Punjab Kings,14,13,7,6,1,0,0,53.85,7,50.0,0,7,5,71.43,5,1,20.0,8,6,75.0,2711,74,209.8,2743,64
+Delhi Capitals,14,14,7,7,0,0,0,50.0,10,71.43,2,8,5,50.0,5,1,20.0,9,6,66.67,2559,87,167.8,2581,64
+Kolkata Knight Riders,14,13,6,7,1,1,0,46.15,7,50.0,2,5,2,28.57,6,2,33.33,7,4,57.14,2309,77,195.83,2384,81
+Chennai Super Kings,14,14,6,8,0,0,0,42.86,5,35.71,1,4,1,20.0,8,3,37.5,6,3,50.0,2530,84,184.0,2512,76
+Mumbai Indians,14,14,4,10,0,0,0,28.57,9,64.29,2,7,3,33.33,7,1,14.29,7,3,42.86,2553,90,181.57,2636,73
+Lucknow Super Giants,14,14,4,10,0,0,1,28.57,6,42.86,0,6,3,50.0,8,1,12.5,6,3,50.0,2511,93,188.38,2616,67

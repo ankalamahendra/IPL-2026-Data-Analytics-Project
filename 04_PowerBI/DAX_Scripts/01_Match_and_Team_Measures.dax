@@ -1,0 +1,231 @@
+// ============================================================================
+// DISPLAY FOLDER: 01 Match & Team
+// Paste each measure individually into Power BI Desktop -> _Measures -> New measure
+// ============================================================================
+
+Total Matches =
+DISTINCTCOUNT(FactMatches[Match ID])
+
+// ----------------------------------------------------------------------------
+
+Decisive Matches =
+CALCULATE(
+    DISTINCTCOUNT(FactMatches[Match ID]),
+    FactMatches[Outcome Result] <> "no result"
+)
+
+// ----------------------------------------------------------------------------
+
+Total Teams =
+DISTINCTCOUNT(DimTeam[Team Name])
+
+// ----------------------------------------------------------------------------
+
+Total Runs (Tournament) =
+CALCULATE(
+    SUM(FactDeliveries[Total Runs]),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Total Wickets (Tournament) =
+CALCULATE(
+    COUNTROWS(FactDeliveries),
+    FactDeliveries[Is Wicket] = TRUE(),
+    FactDeliveries[Is Super Over] = FALSE()
+)
+
+// ----------------------------------------------------------------------------
+
+Average 1st Innings Score =
+CALCULATE(
+    AVERAGE(FactMatches[First Innings Runs]),
+    FactMatches[Outcome Result] <> "no result"
+)
+
+// ----------------------------------------------------------------------------
+
+Toss Win Advantage % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(FactMatches),
+        FactMatches[Outcome Result] <> "no result",
+        FactMatches[Toss Winner Won Match] = TRUE()
+    ),
+    [Decisive Matches],
+    0
+)
+
+// ----------------------------------------------------------------------------
+
+Chasing Win % (Overall) =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(FactMatches),
+        FactMatches[Win Type] = "Chasing (Wickets)"
+    ),
+    [Decisive Matches],
+    0
+)
+
+// ----------------------------------------------------------------------------
+
+Defending Win % (Overall) =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(FactMatches),
+        FactMatches[Win Type] = "Defending (Runs)"
+    ),
+    [Decisive Matches],
+    0
+)
+
+// ----------------------------------------------------------------------------
+
+Team Matches Played =
+CALCULATE(
+    DISTINCTCOUNT(FactMatches[Match ID]),
+    USERELATIONSHIP(FactMatches[Team 1], DimTeam[Team Name])
+)
++
+CALCULATE(
+    DISTINCTCOUNT(FactMatches[Match ID]),
+    USERELATIONSHIP(FactMatches[Team 2], DimTeam[Team Name])
+)
+
+// ----------------------------------------------------------------------------
+
+Team Matches Won =
+CALCULATE(
+    DISTINCTCOUNT(FactMatches[Match ID]),
+    USERELATIONSHIP(FactMatches[Winner], DimTeam[Team Name]),
+    FactMatches[Outcome Result] <> "no result"
+)
+
+// ----------------------------------------------------------------------------
+
+Team Matches Lost =
+VAR DecisiveTeamMatches =
+    CALCULATE(
+        DISTINCTCOUNT(FactMatches[Match ID]),
+        USERELATIONSHIP(FactMatches[Team 1], DimTeam[Team Name]),
+        FactMatches[Outcome Result] <> "no result"
+    )
+    +
+    CALCULATE(
+        DISTINCTCOUNT(FactMatches[Match ID]),
+        USERELATIONSHIP(FactMatches[Team 2], DimTeam[Team Name]),
+        FactMatches[Outcome Result] <> "no result"
+    )
+RETURN
+    DecisiveTeamMatches - [Team Matches Won]
+
+// ----------------------------------------------------------------------------
+
+Team Win % =
+DIVIDE(
+    [Team Matches Won],
+    [Team Matches Won] + [Team Matches Lost],
+    0
+)
+
+// ----------------------------------------------------------------------------
+
+Team Toss Wins =
+CALCULATE(
+    DISTINCTCOUNT(FactMatches[Match ID]),
+    USERELATIONSHIP(FactMatches[Toss Winner], DimTeam[Team Name])
+)
+
+// ----------------------------------------------------------------------------
+
+Team Toss Win % =
+DIVIDE([Team Toss Wins], [Team Matches Played], 0)
+
+// ----------------------------------------------------------------------------
+
+Team Chasing Win % =
+VAR ChasingMatches =
+    CALCULATE(
+        DISTINCTCOUNT(FactMatches[Match ID]),
+        USERELATIONSHIP(FactMatches[Batting Second Team], DimTeam[Team Name]),
+        FactMatches[Outcome Result] <> "no result"
+    )
+VAR ChasingWins =
+    CALCULATE(
+        DISTINCTCOUNT(FactMatches[Match ID]),
+        USERELATIONSHIP(FactMatches[Batting Second Team], DimTeam[Team Name]),
+        FactMatches[Win Type] = "Chasing (Wickets)"
+    )
+RETURN
+    DIVIDE(ChasingWins, ChasingMatches, 0)
+
+// ----------------------------------------------------------------------------
+
+Team Defending Win % =
+VAR BattingFirstMatches =
+    CALCULATE(
+        DISTINCTCOUNT(FactMatches[Match ID]),
+        USERELATIONSHIP(FactMatches[Batting First Team], DimTeam[Team Name]),
+        FactMatches[Outcome Result] <> "no result"
+    )
+VAR DefendingWins =
+    CALCULATE(
+        DISTINCTCOUNT(FactMatches[Match ID]),
+        USERELATIONSHIP(FactMatches[Batting First Team], DimTeam[Team Name]),
+        FactMatches[Win Type] = "Defending (Runs)"
+    )
+RETURN
+    DIVIDE(DefendingWins, BattingFirstMatches, 0)
+
+// ----------------------------------------------------------------------------
+
+Team Avg 1st Innings Score =
+CALCULATE(
+    AVERAGE(FactMatches[First Innings Runs]),
+    USERELATIONSHIP(FactMatches[Batting First Team], DimTeam[Team Name]),
+    FactMatches[Outcome Result] <> "no result"
+)
+
+// ----------------------------------------------------------------------------
+// Requires disconnected table: DimOpponent = SELECTCOLUMNS(DimTeam, "Opponent Team", DimTeam[Team Name])
+
+H2H Wins =
+VAR SelectedTeam = SELECTEDVALUE(DimTeam[Team Name])
+VAR SelectedOpp = SELECTEDVALUE(DimOpponent[Opponent Team])
+RETURN
+IF(
+    SelectedTeam = SelectedOpp || ISBLANK(SelectedTeam) || ISBLANK(SelectedOpp),
+    BLANK(),
+    CALCULATE(
+        DISTINCTCOUNT(FactMatches[Match ID]),
+        FILTER(
+            FactMatches,
+            FactMatches[Outcome Result] <> "no result" &&
+            FactMatches[Winner] = SelectedTeam &&
+            (
+                (FactMatches[Team 1] = SelectedTeam && FactMatches[Team 2] = SelectedOpp) ||
+                (FactMatches[Team 2] = SelectedTeam && FactMatches[Team 1] = SelectedOpp)
+            )
+        )
+    )
+)
+
+// ----------------------------------------------------------------------------
+
+Team Toss Bat Count =
+CALCULATE(
+    DISTINCTCOUNT(FactMatches[Match ID]),
+    USERELATIONSHIP(FactMatches[Toss Winner], DimTeam[Team Name]),
+    FactMatches[Toss Decision] = "bat"
+)
+
+// ----------------------------------------------------------------------------
+
+Team Toss Field Count =
+CALCULATE(
+    DISTINCTCOUNT(FactMatches[Match ID]),
+    USERELATIONSHIP(FactMatches[Toss Winner], DimTeam[Team Name]),
+    FactMatches[Toss Decision] = "field"
+)
